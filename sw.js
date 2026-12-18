@@ -1,4 +1,4 @@
-var CACHE='rutab-admin-v1';
+var CACHE='rutab-admin-v2';
 var ASSETS=['admin.html','admin-manifest.json','admin-icon-192.png','admin-icon-512.png'];
 self.addEventListener('install',function(e){self.skipWaiting();e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(ASSETS)}))});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k.indexOf('rutab-admin-')===0&&k!==CACHE}).map(function(k){return caches.delete(k)}))}).then(function(){return self.clients.claim()}))});
