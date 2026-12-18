@@ -1,0 +1,22 @@
+{
+  "name": "Rutab Admin",
+  "short_name": "Rutab Admin",
+  "description": "Rutab Dry Fruits — Admin panel",
+  "start_url": "/rutab-dry-fruits/admin.html",
+  "scope": "/rutab-dry-fruits/",
+  "display": "standalone",
+  "background_color": "#0B1F16",
+  "theme_color": "#123D2B",
+  "icons": [
+    {
+      "src": "admin-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "admin-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

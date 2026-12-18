@@ -1,0 +1,26 @@
+{
+  "name": "Rutab Dry Fruits",
+  "short_name": "Rutab",
+  "description": "Rutab Dry Fruits — প্রিমিয়াম খেজুরের বিশ্বস্ত ঠিকানা। ক্যাশ অন ডেলিভারি সারা দেশে।",
+  "lang": "bn",
+  "start_url": "/rutab-dry-fruits/",
+  "scope": "/rutab-dry-fruits/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0B1F16",
+  "theme_color": "#0B1F16",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
