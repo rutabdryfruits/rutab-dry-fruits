@@ -1079,7 +1079,7 @@ waAsk:{bn:'দাম জানতে WhatsApp করুন',en:'Ask on WhatsApp'
 orderNow:{bn:'✅ অর্ডার করুন — ক্যাশ অন ডেলিভারি',en:'✅ Place Order — Cash on Delivery'},
 orderWa:{bn:'💬 WhatsApp-এ অর্ডার করুন',en:'💬 Order via WhatsApp'},
 trustLine:{bn:'✅ কুরিয়ারের সামনে পণ্য যাচাই করে তারপর টাকা দিন',en:'✅ Check the product in front of the courier, then pay'},
-orderSuccess:{bn:'✅ অর্ডার সম্পন্ন হয়েছে!',en:'✅ Order placed successfully!'},
+orderSuccess:{bn:'✅ অর্ডার তৈরি হয়েছে — WhatsApp-এ পাঠালেই নিশ্চিত!',en:'✅ Order ready — send it on WhatsApp to confirm!'},
 yourOrderNo:{bn:'আপনার অর্ডার নম্বর',en:'Your order number'},
 firstOrderOnly:{bn:'এই কুপনটি শুধু প্রথম অর্ডারের জন্য — এই নম্বরে আগেই অর্ডার করা হয়েছে',en:'This coupon is for the first order only — this number has ordered before'},
 noVoucher:{bn:'কোনো ভাউচার নেই',en:'No vouchers available'},
@@ -1918,7 +1918,7 @@ function placeOrder(via){
  var order={no:no,items:DB.cart.map(function(c){var p=prod(c.id);return{id:c.id,name:p?p.name:'',price:p?num0(p.price):0,qty:qty0(c.qty),cost:p&&p.cost!=null?num0(p.cost):null}}),subtotal:sub,discount:dc.coupon,appDisc:dc.app,bulkDisc:dc.bulk,appOffer:appOfferActive()?appOfferCfg().type:null,delivery:del,deliveryPending:!!dInfo.pending,deliveryFreeRule:dInfo.rule||null,total:total,name:name,mobile:mob,email:(DB.customer&&DB.customer.email)||'',district:dist,area:area,address:addr,status:DB.settings.autoAccept?1:0,created:Date.now(),times:[Date.now()]};
  saveCustomerFromOrder(order);
  var src=DB.settings.orderSource||'both';
- var wantWa=(via==='wa')||src==='whatsapp';
+ var wantWa=true;
  if(src!=='whatsapp'){
   DB.orders.unshift(order);
   pushNotif('🛒 '+tx('orderDone'),tx('orderDone')+' — '+no);
@@ -1941,7 +1941,7 @@ function trackHTML(o){
  '<div style="font-size:13px;color:var(--muted);margin-top:4px">⏱️ '+eta+'</div>'+
  '<div class="steps">'+ST.map(function(s,i){return '<div class="step'+(i<=o.status?' done':'')+(i===o.status&&o.status<3?' now':'')+'"><div><b>'+s[0]+'</b><span>'+s[1]+'</span></div></div>'}).join('')+'</div>'+
  '<div style="font-size:14px">'+o.items.map(function(it){return esc(it.name)+' × '+bn(it.qty)+' — '+tk(num0(it.price)*qty0(it.qty))}).join('<br>')+'</div>'
-+((DB.settings.orderSource||'both')!=='site'?'<div style="margin-top:12px;border:1.5px dashed var(--gold);border-radius:12px;padding:12px"><b>💬 WhatsApp-এ অর্ডার পাঠান</b><p style="font-size:13px;color:var(--muted);margin:6px 0">অর্ডারটি WhatsApp-এ পাঠানো হচ্ছে। না খুললে নিচের লেখাটি কপি করে 01636-032955 নম্বরে পাঠান।</p><textarea rows="9" readonly style="width:100%;font-size:13px">'+esc(waOrderText(o))+'</textarea><div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn green" onclick="copyWaTextBtn(this)">📋 কপি করুন</button><a class="btn" style="text-decoration:none" href="'+waOrderUrl(o)+'" target="_blank">💬 WhatsApp খুলুন</a></div></div>':'')+'</div>';
++((DB.settings.orderSource||'both')!=='site'?'<div style="margin-top:12px;border:1.5px dashed var(--gold);border-radius:12px;padding:12px"><b>💬 WhatsApp-এ অর্ডার পাঠান</b><p style="font-size:13px;color:var(--muted);margin:6px 0">WhatsApp খুলেছে — সেখানে Send চাপলেই আপনার অর্ডার দোকানে পৌঁছাবে। না খুললে নিচের বাটনে চাপুন, অথবা লেখাটি কপি করে 01636-032955 নম্বরে পাঠান।</p><textarea rows="9" readonly style="width:100%;font-size:13px">'+esc(waOrderText(o))+'</textarea><div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn green" onclick="copyWaTextBtn(this)">📋 কপি করুন</button><a class="btn" style="text-decoration:none" href="'+waOrderUrl(o)+'" target="_blank">💬 WhatsApp খুলুন</a></div></div>':'')+'</div>';
 }
 function openTrack(no){
  $('#trackPanel').classList.add('show');
