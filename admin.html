@@ -1174,7 +1174,7 @@ function seedDB(){return {
  cart:[],wishlist:[],recent:[],appliedCoupon:null,messages:[],requests:[],notifs:[],addresses:[],appState:{installedAt:null,ordersUsed:0,bannerDismissed:false}
 }}
 var DB;
-try{DB=JSON.parse(localStorage.getItem('rutabFreshV3')||'null')||seedDB()}catch(e){DB=seedDB()}
+try{DB=JSON.parse(localStorage.getItem('rutabFreshV4')||'null')||seedDB()}catch(e){DB=seedDB()}
 DB.settings=DB.settings||{};DB.settings.lang=DB.settings.lang||'bn';DB.settings.adminLang=(DB.settings.adminLang==='en'?'en':'bn');DB.settings.notifOn=DB.settings.notifOn!==false;
 DB.messages=DB.messages||[];DB.requests=DB.requests||[];DB.notifs=DB.notifs||[];DB.addresses=DB.addresses||[];
 /* ---- MIGFIX 20261208: seed images live in the code, never in localStorage ---- */
@@ -1230,7 +1230,7 @@ if(!_s.footerText)_s.footerText='Rutab Dry Fruits — প্রিমিয়�
 if(!_s.footerTextEn)_s.footerTextEn='Rutab Dry Fruits — your trusted address for premium dates & healthy dry fruits. Pure Madina dates & selected nuts, delivered to your door.';
 if(!_s.aboutTextEn)_s.aboutTextEn='Rutab Dry Fruits — your trusted address for premium dates. The taste of every grain, trust in every order. We sell only this season\'s fresh dates — never old stock. No advance payment: check the product on delivery and pay cash on delivery. If dates contain insects or dust, they can be returned immediately. We also have an offline outlet in Dhaka, with home delivery across Bangladesh — Dhaka 1–2 days, nationwide 2–4 days.';
 if(!_s.addressEn)_s.addressEn='Dhaka, Bangladesh';
-if(!DB.policies)DB.policies={return:'পণ্য হাতে পেয়ে মান যাচাই করে নিন। কোনো সমস্যা থাকলে ৭ দিনের মধ্যে আমাদের জানান — যাচাই করে পণ্য বদলে দেওয়া হবে। খেজুরে পোকা বা ধুলোবালি থাকলে সাথে সাথে রিটার্ন করা যাবে।',refund:'পণ্যে সমস্যা প্রমাণিত হলে ৭ দিনের মধ্যে রিফান্ড করা হয় — ক্যাশ অন ডেলিভারি অর্ডারে টাকা ফেরত দেওয়া হয়, অনলাইন পেমেন্টে একই মাধ্যমে ফেরত যায়। রিফান্ডের জন্য সাহায্য কেন্দ্র থেকে অনুরোধ করুন।',delivery:'ঢাকার ভেতরে ১–২ দিন এবং ঢাকার বাইরে ২–৪ কর্মদিবসের মধ্যে হোম ডেলিভারি সম্পন্ন হয়। ডেলিভারি চার্জ অর্ডারের সময় দেখাবে। ৩,০০০ টাকা বা তার বেশি অর্ডারে ডেলিভারি সম্পূর্ণ ফ্রি। এক টাকাও অগ্রিম দিতে হবে না — ক্যাশ অন ডেলিভারি।',privacy:'আপনার নাম, মোবাইল ও ঠিকানা শুধু অর্ডার ডেলিভারির কাজে ব্যবহৃত হয়। আপনার তথ্য কারো সাথে শেয়ার করা হয় না।',terms:'সব অর্ডার ক্যাশ অন ডেলিভারিতে (COD) সম্পন্ন হয় — এক টাকাও অগ্রিম দিতে হবে না। আমরা শুধু এ বছরের নতুন খেজুর দিই। দাম ও ডেলিভারি চার্জ সময়ে সময়ে পরিবর্তন হতে পারে।'};
+if(!DB.policies)DB.policies={return:'পণ্য হাতে পেয়ে মান যাচাই করে নিন। কোনো সমস্যা থাকলে ৭ দিনের মধ্যে আমাদের জানান — যাচাই করে পণ্য বদলে দেওয়া হবে। খেজুরে পোকা বা ধুলোবালি থাকলে সাথে সাথে রিটার্ন করা যাবে।',refund:'পণ্যে সমস্যা প্রমাণিত হলে ৭ দিনের মধ্যে রিফান্ড করা হয় — ক্যাশ অন ডেলিভারি অর্ডারে টাকা ফেরত দেওয়া হয়, অনলাইন পেমেন্টে একই মাধ্যমে ফেরত যায়। রিফান্ডের জন্য সাহায্য কেন্দ্র থেকে অনুরোধ করুন।',delivery:'ঢাকার ভেতরে ১–২ দিন এবং ঢাকার বাইরে ২–৪ কর্মদিবসের মধ্যে হোম ডেলিভারি সম্পন্ন হয়। ডেলিভারি চার্জ: ঢাকার ভেতরে ৳৭০, ঢাকার বাইরে ৳১২০। ৩,০০০ টাকা বা তার বেশি অর্ডারে ডেলিভারি সম্পূর্ণ ফ্রি। এক টাকাও অগ্রিম দিতে হবে না — ক্যাশ অন ডেলিভারি।',privacy:'আপনার নাম, মোবাইল ও ঠিকানা শুধু অর্ডার ডেলিভারির কাজে ব্যবহৃত হয়। আপনার তথ্য কারো সাথে শেয়ার করা হয় না।',terms:'সব অর্ডার ক্যাশ অন ডেলিভারিতে (COD) সম্পন্ন হয় — এক টাকাও অগ্রিম দিতে হবে না। আমরা শুধু এ বছরের নতুন খেজুর দিই। দাম ও ডেলিভারি চার্জ সময়ে সময়ে পরিবর্তন হতে পারে।'};
 if(!DB.testimonials)DB.testimonials=[];
 if(!DB.faqs)DB.faqs=[];
 if(!DB.people)DB.people=[];
@@ -1346,7 +1346,7 @@ function save(){try{
  var s=JSON.stringify(d);
  var guard=0;
  while(s.length>1000000&&guard<40){if(!_stripDataUri(d))break;s=JSON.stringify(d);guard++;}
- localStorage.setItem('rutabFreshV3',s);
+ localStorage.setItem('rutabFreshV4',s);
 }catch(e){toast('সেভ করা যায়নি — ব্রাউজারের জায়গা শেষ হতে পারে। Backup নিন।')}}
 function sysOn(k){return DB.systems[k]!==false}
 function secOn(k){return DB.sections[k]!==false}
@@ -2518,7 +2518,7 @@ function assistantReply(q){
  if(/^(সালাম|আসসালামু|হ্যালো|hello|hi|hey)/.test(s))return L('ওয়ালাইকুম আসসালাম ভাই/আপু! দাম, ডেলিভারি বা অর্ডার নিয়ে জিজ্ঞেস করুন।','Hello! Ask me about price, delivery or orders.');
  return L('জানি না — এই প্রশ্নের উত্তর আমার জানা নেই। WhatsApp করুন '+wa+' নম্বরে অথবা সাহায্য কেন্দ্র থেকে জানান — আমরা শীঘ্রই উত্তর দেব।','I don\'t know — I do not know the answer to this one. Please WhatsApp us at '+wa+' or open the Help Center — we will reply soon.');
 }
-var POLICY_DEFAULTS={return:['রিটার্ন নীতি','পণ্য হাতে পেয়ে মান যাচাই করে নিন। কোনো সমস্যা থাকলে ৭ দিনের মধ্যে আমাদের জানান — যাচাই করে পণ্য বদলে দেওয়া হবে। খেজুরে পোকা বা ধুলোবালি থাকলে সাথে সাথে রিটার্ন করা যাবে।'],refund:['রিফান্ড নীতি','পণ্যে সমস্যা প্রমাণিত হলে ৭ দিনের মধ্যে রিফান্ড করা হয় — ক্যাশ অন ডেলিভারি অর্ডারে টাকা ফেরত দেওয়া হয়, অনলাইন পেমেন্টে একই মাধ্যমে ফেরত যায়। রিফান্ডের জন্য সাহায্য কেন্দ্র থেকে অনুরোধ করুন।'],delivery:['ডেলিভারি তথ্য','ঢাকার ভেতরে ১–২ দিন এবং ঢাকার বাইরে ২–৪ কর্মদিবসের মধ্যে হোম ডেলিভারি সম্পন্ন হয়। ডেলিভারি চার্জ অর্ডারের সময় দেখাবে। ৩,০০০ টাকা বা তার বেশি অর্ডারে ডেলিভারি সম্পূর্ণ ফ্রি। এক টাকাও অগ্রিম দিতে হবে না — ক্যাশ অন ডেলিভারি।'],privacy:['গোপনীয়তা নীতি','আপনার নাম, মোবাইল ও ঠিকানা শুধু অর্ডার ডেলিভারির কাজে ব্যবহৃত হয়। আপনার তথ্য কারো সাথে শেয়ার করা হয় না।'],terms:['শর্তাবলি','সব অর্ডার ক্যাশ অন ডেলিভারিতে (COD) সম্পন্ন হয় — এক টাকাও অগ্রিম দিতে হবে না। আমরা শুধু এ বছরের নতুন খেজুর দিই। দাম ও ডেলিভারি চার্জ সময়ে সময়ে পরিবর্তন হতে পারে।']};
+var POLICY_DEFAULTS={return:['রিটার্ন নীতি','পণ্য হাতে পেয়ে মান যাচাই করে নিন। কোনো সমস্যা থাকলে ৭ দিনের মধ্যে আমাদের জানান — যাচাই করে পণ্য বদলে দেওয়া হবে। খেজুরে পোকা বা ধুলোবালি থাকলে সাথে সাথে রিটার্ন করা যাবে।'],refund:['রিফান্ড নীতি','পণ্যে সমস্যা প্রমাণিত হলে ৭ দিনের মধ্যে রিফান্ড করা হয় — ক্যাশ অন ডেলিভারি অর্ডারে টাকা ফেরত দেওয়া হয়, অনলাইন পেমেন্টে একই মাধ্যমে ফেরত যায়। রিফান্ডের জন্য সাহায্য কেন্দ্র থেকে অনুরোধ করুন।'],delivery:['ডেলিভারি তথ্য','ঢাকার ভেতরে ১–২ দিন এবং ঢাকার বাইরে ২–৪ কর্মদিবসের মধ্যে হোম ডেলিভারি সম্পন্ন হয়। ডেলিভারি চার্জ: ঢাকার ভেতরে ৳৭০, ঢাকার বাইরে ৳১২০। ৩,০০০ টাকা বা তার বেশি অর্ডারে ডেলিভারি সম্পূর্ণ ফ্রি। এক টাকাও অগ্রিম দিতে হবে না — ক্যাশ অন ডেলিভারি।'],privacy:['গোপনীয়তা নীতি','আপনার নাম, মোবাইল ও ঠিকানা শুধু অর্ডার ডেলিভারির কাজে ব্যবহৃত হয়। আপনার তথ্য কারো সাথে শেয়ার করা হয় না।'],terms:['শর্তাবলি','সব অর্ডার ক্যাশ অন ডেলিভারিতে (COD) সম্পন্ন হয় — এক টাকাও অগ্রিম দিতে হবে না। আমরা শুধু এ বছরের নতুন খেজুর দিই। দাম ও ডেলিভারি চার্জ সময়ে সময়ে পরিবর্তন হতে পারে।']};
 function openPolicy(k){
  var t=POLICY_DEFAULTS[k];if(!t)return;
  $('#polTitle').textContent=t[0];
