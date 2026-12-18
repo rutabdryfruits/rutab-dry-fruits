@@ -1,6 +1,6 @@
 /* Rutab shop PWA service worker — build 20261218-final5.
    Scope: /rutab-dry-fruits/ (shop). Admin app uses its own sw.js with narrow scope. */
-var CACHE='rutab-shop-20261218-final5';
+var CACHE='rutab-shop-20261219-v11';
 var ASSETS=['manifest.json','icon-192.png','icon-512.png'];
 self.addEventListener('install',function(e){
   self.skipWaiting();
