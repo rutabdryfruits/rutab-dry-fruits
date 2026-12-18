@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kstrig.github.io/rutab-dry-fruits/sitemap.xml
+Sitemap: https://rutabdryfruits.github.io/rutab-dry-fruits/sitemap.xml
