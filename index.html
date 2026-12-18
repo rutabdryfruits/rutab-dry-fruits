@@ -53,7 +53,7 @@ header.app{position:sticky;top:0;z-index:60;background:var(--green);color:#fff}
 .desk-only{display:none}
 .topbar .pin{font-size:12px;color:var(--soft);white-space:nowrap}
 .topbar .pin b{color:#fff}
-.brand{font-size:26px;font-weight:700;letter-spacing:1px;white-space:nowrap}
+.brand{display:flex;align-items:center;gap:10px;font-size:26px;font-weight:700;letter-spacing:1px;white-space:nowrap}
 .brand .monogram{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#1B5C3F,#081F14);border:2px solid #C9A227;color:#E8C766;font-size:25px;font-weight:800;margin-right:8px;vertical-align:middle;box-shadow:0 4px 12px rgba(0,0,0,.3)}
 .brand .brandtxt{display:inline-block;vertical-align:middle;line-height:1.05}
 .brand .brandtxt small{display:block;font-size:10px;letter-spacing:4px;color:#E8C766;font-weight:600}
@@ -1184,7 +1184,7 @@ function seedDB(){return {
  cart:[],wishlist:[],recent:[],appliedCoupon:null,messages:[],requests:[],notifs:[],addresses:[],appState:{installedAt:null,ordersUsed:0,bannerDismissed:false}
 }}
 var DB;
-try{DB=JSON.parse(localStorage.getItem('rutabFreshV9')||'null')||seedDB()}catch(e){DB=seedDB()}
+try{DB=JSON.parse(localStorage.getItem('rutabFreshV10')||'null')||seedDB()}catch(e){DB=seedDB()}
 DB.settings=DB.settings||{};DB.settings.lang=DB.settings.lang||'bn';DB.settings.adminLang=(DB.settings.adminLang==='en'?'en':'bn');DB.settings.notifOn=DB.settings.notifOn!==false;
 DB.messages=DB.messages||[];DB.requests=DB.requests||[];DB.notifs=DB.notifs||[];DB.addresses=DB.addresses||[];
 /* ---- MIGFIX 20261208: seed images live in the code, never in localStorage ---- */
@@ -1356,7 +1356,7 @@ function save(){try{
  var s=JSON.stringify(d);
  var guard=0;
  while(s.length>1000000&&guard<40){if(!_stripDataUri(d))break;s=JSON.stringify(d);guard++;}
- localStorage.setItem('rutabFreshV9',s);
+ localStorage.setItem('rutabFreshV10',s);
 }catch(e){toast('সেভ করা যায়নি — ব্রাউজারের জায়গা শেষ হতে পারে। Backup নিন।')}}
 function sysOn(k){return DB.systems[k]!==false}
 function secOn(k){return DB.sections[k]!==false}
