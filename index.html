@@ -220,7 +220,7 @@ nav.bottom button .cnt{position:absolute;top:2px;right:calc(50% - 24px);backgrou
 .panel header{background:var(--green);color:#fff;padding:14px 16px;display:flex;gap:10px;align-items:center;position:sticky;top:0;z-index:2}
 .panel header button:not(.back3d){color:#fff;font-size:20px}
 /* back button: flat professional (see final finish block) */
-.brandlogo{width:44px;height:44px;border-radius:12px;object-fit:cover;vertical-align:middle;margin-right:8px}
+.brandlogo{width:46px;height:46px;border-radius:50%;border:2px solid #C9A227;object-fit:cover;vertical-align:middle;margin-right:8px}
 .steps{margin:14px 0}
 .step{display:flex;gap:12px;padding:12px 0;border-left:3px solid var(--line);padding-left:16px;position:relative;margin-left:8px}
 .step::before{content:'';position:absolute;left:-9px;top:16px;width:15px;height:15px;border-radius:50%;background:var(--line);border:2px solid #fff}
@@ -1117,7 +1117,7 @@ function applyHero(){
    rc.textContent='★ '+bnNum(avg.toFixed(1))+' ('+bn(revs.length)+(en?' reviews':'টি রিভিউ')+')';rc.style.display='';}
   else rc.style.display='none';}
  var hc=$('#heroCall');if(hc)hc.href='tel:'+String(s.phone||WA_NUM).replace(/\D/g,'');
- var lg=$('#brandLogo');if(lg){if(s.logo){lg.src=s.logo;lg.classList.remove('hidden')}else{lg.classList.add('hidden')}var mg=document.querySelector('.brand .monogram');if(mg)mg.style.display=s.logo?'none':'';var bt=document.querySelector('.brand .brandtxt');if(bt)bt.style.display=s.logo?'none':''}
+ var lg=$('#brandLogo');if(lg){if(s.logo){lg.src=s.logo;lg.classList.remove('hidden')}else{lg.classList.add('hidden')}var mg=document.querySelector('.brand .monogram');if(mg)mg.style.display=s.logo?'none':'';var bt=document.querySelector('.brand .brandtxt');if(bt)bt.style.display=''}
 }
 function applyLang(){
  var l=DB.settings.lang||'bn',en=l==='en';
@@ -1184,7 +1184,7 @@ function seedDB(){return {
  cart:[],wishlist:[],recent:[],appliedCoupon:null,messages:[],requests:[],notifs:[],addresses:[],appState:{installedAt:null,ordersUsed:0,bannerDismissed:false}
 }}
 var DB;
-try{DB=JSON.parse(localStorage.getItem('rutabFreshV8')||'null')||seedDB()}catch(e){DB=seedDB()}
+try{DB=JSON.parse(localStorage.getItem('rutabFreshV9')||'null')||seedDB()}catch(e){DB=seedDB()}
 DB.settings=DB.settings||{};DB.settings.lang=DB.settings.lang||'bn';DB.settings.adminLang=(DB.settings.adminLang==='en'?'en':'bn');DB.settings.notifOn=DB.settings.notifOn!==false;
 DB.messages=DB.messages||[];DB.requests=DB.requests||[];DB.notifs=DB.notifs||[];DB.addresses=DB.addresses||[];
 /* ---- MIGFIX 20261208: seed images live in the code, never in localStorage ---- */
@@ -1356,7 +1356,7 @@ function save(){try{
  var s=JSON.stringify(d);
  var guard=0;
  while(s.length>1000000&&guard<40){if(!_stripDataUri(d))break;s=JSON.stringify(d);guard++;}
- localStorage.setItem('rutabFreshV8',s);
+ localStorage.setItem('rutabFreshV9',s);
 }catch(e){toast('সেভ করা যায়নি — ব্রাউজারের জায়গা শেষ হতে পারে। Backup নিন।')}}
 function sysOn(k){return DB.systems[k]!==false}
 function secOn(k){return DB.sections[k]!==false}
