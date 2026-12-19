@@ -3394,9 +3394,23 @@ function cloudPullPrivate(){
 }
 function cloudPullOrders(){
  var tok=cloudTok();if(!tok)return Promise.resolve(0);
- return fetch(SB_URL+'/rest/v1/orders?select=*&order=created_at.desc&limit=300',{headers:cloudH(tok)}).then(function(r){return r.ok?r.json():[]}).then(function(rows){
+ return fetch(SB_URL+'/rest/v1/orders?select=*&order=created_at.desc&limit=300',{headers:cloudH(tok)}).then(function(r){return r.ok?r.json():null}).then(function(rows){
   if(!Array.isArray(rows))return 0;
   DB.orders=DB.orders||[];DB.cancelledNos=DB.cancelledNos||[];
+  /* One-time purge (Boss 2026-12-19): demo orders were deleted from the database,
+     but copies in this browser's localStorage kept showing in admin (15 orders).
+     On the first successful database fetch, drop local orders the database does
+     not have. Later fetches merge only, so a future local-only order is kept. */
+  var removed=0;
+  try{
+   if(!localStorage.getItem('rutabDemoOrdersPurged20261219')){
+    var keepNos={};rows.forEach(function(r){keepNos[r.order_no]=1});
+    var before=DB.orders.length;
+    DB.orders=DB.orders.filter(function(o){return keepNos[o.no]});
+    removed=before-DB.orders.length;
+    localStorage.setItem('rutabDemoOrdersPurged20261219','1');
+   }
+  }catch(e){}
   var by={};DB.orders.forEach(function(o){by[o.no]=o});var added=0,chg=0;
   rows.forEach(function(r){
    if(DB.cancelledNos.indexOf(r.order_no)>=0)return;
@@ -3407,7 +3421,7 @@ function cloudPullOrders(){
    DB.orders.push({no:r.order_no,items:(r.items||[]).map(function(i){return {id:i.id,name:i.name,price:i.price,qty:(i.qty!=null?i.qty:i.q),cost:(i.cost!=null?i.cost:null)}}),subtotal:r.subtotal||0,discount:r.discount||0,delivery:r.delivery||0,total:r.total||0,name:r.customer_name||'',mobile:r.mobile||'',email:'',district:r.district||'',area:r.area||'',address:r.address||'',status:(cs===5?0:(CLOUD_C2L[cs]||0)),cancelled:(cs===5),created:t,times:[t]});added++;
   });
   DB.orders.sort(function(a,b){return (b.created||0)-(a.created||0)});
-  if(added||chg){_cloudPulling=true;save();_cloudPulling=false}
+  if(added||chg||removed){_cloudPulling=true;save();_cloudPulling=false}
   return added;
  }).catch(function(){return 0});
 }
@@ -3431,8 +3445,8 @@ function cloudLogin(){
   _cloudBarState='';_cloudLoggedOnce=false;cloudBarRender();
  }).catch(function(){cloudSet('সংযোগে সমস্যা হয়েছে',false)});
 }
-function cloudManualPull(){cloudSet('আনা হচ্ছে…');cloudPull(true).then(function(ok){cloudSet(ok?'✅ ক্লাউড থেকে আনা হয়েছে':'ক্লাউডে কোনো তথ্য পাওয়া যায়নি',ok)})}
-function cloudRefreshOrders(){cloudPullOrders().then(function(n){try{renderAdmin()}catch(e){}toast(n+' টি নতুন অর্ডার এসেছে')})}
+function cloudManualPull(){cloudSet('আনা হচ্ছে…');cloudPull(true).then(function(ok){return cloudPullOrders().then(function(){try{renderAdmin()}catch(e){}cloudSet(ok?'✅ ক্লাউড থেকে আনা হয়েছে':'ক্লাউডে কোনো তথ্য পাওয়া যায়নি',ok)})})}
+function cloudRefreshOrders(){cloudPullOrders().then(function(n){try{renderAdmin()}catch(e){}toast(n?n+' টি নতুন অর্ডার এসেছে':'অর্ডার হালনাগাদ হয়েছে')})}
 function cloudBarRender(){
  var p=document.getElementById('adminPanel');if(!p)return;
  var bar=document.getElementById('cloudBar');
