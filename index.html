@@ -926,9 +926,9 @@ body.admin-open header.app,body.admin-open nav.bottom,body.admin-open .fab-wa,bo
 <div class="admin" id="adminPanel">
   <div class="abar"><b class="abar-title" id="adminTitle">⚙️ Admin প্যানেল — Rutab</b><span class="abar-actions"><span class="admin-lang" role="group" aria-label="Admin language"><button id="adminLangBn" onclick="setAdminLang('bn')">বাংলা</button><button id="adminLangEn" onclick="setAdminLang('en')">English</button></span><button class="sbtn gold hidden" id="adminPassBtn" onclick="toggleMyPass()">🔑 আমার পাসওয়ার্ড বদলান</button><button class="sbtn gold" id="adminAppBtn" onclick="installApp()">📱 Admin অ্যাপ</button><button class="sbtn gold" id="adminBackupBtn" onclick="adminBackup()">💾 Backup</button><button class="sbtn grey" id="adminCloseBtn" onclick="closeAdmin()">× বন্ধ</button></span></div>
   <div id="adminGate" style="max-width:380px;margin:60px auto;padding:20px">
-    <div class="acard" style="text-align:center"><h3 id="adminGateTitle">🔐 Admin প্যানেল</h3><p id="adminGateText" style="color:var(--muted);font-size:14px">কর্মী হলে Gmail/মোবাইল + পাসওয়ার্ড দিন। ওনার হলে শুধু মাস্টার PIN দিন।</p>
-    <input id="adminIdInput" type="text" autocomplete="username" placeholder="Gmail অথবা মোবাইল নম্বর (কর্মীদের জন্য)" style="text-align:center;font-size:16px;margin:12px 0 8px">
-    <input id="pinInput" type="password" autocomplete="current-password" placeholder="পাসওয়ার্ড / ওনার PIN" style="text-align:center;font-size:18px;margin:0 0 12px">
+    <div class="acard" style="text-align:center"><h3 id="adminGateTitle">🔐 Admin প্যানেল</h3><p id="adminGateText" style="color:var(--muted);font-size:14px">ইমেইল (rutabdryfruits@gmail.com) ও আপনার পাসওয়ার্ড দিয়ে ঢুকুন।</p>
+    <input id="adminIdInput" type="text" autocomplete="username" placeholder="ইমেইল: rutabdryfruits@gmail.com" style="text-align:center;font-size:16px;margin:12px 0 8px">
+    <input id="pinInput" type="password" autocomplete="current-password" placeholder="পাসওয়ার্ড" style="text-align:center;font-size:18px;margin:0 0 12px">
     <button class="btn block" id="adminGateBtn" onclick="checkPin()">ঢুকুন</button><p id="pinErr" style="color:var(--red);margin-top:8px;font-size:14px"></p></div>
   </div>
   <div id="adminPassBox" class="hidden" style="max-width:420px;margin:14px auto;padding:0 14px"><div class="acard"><h3 id="myPassTitle">🔑 আমার পাসওয়ার্ড বদলান</h3><label id="myPassCurL">বর্তমান পাসওয়ার্ড</label><input id="myPassCur" type="password" autocomplete="current-password"><label id="myPassNewL">নতুন পাসওয়ার্ড (কমপক্ষে ৪ অক্ষর)</label><input id="myPassNew" type="password" autocomplete="new-password"><label id="myPassConL">নতুন পাসওয়ার্ড আবার দিন</label><input id="myPassCon" type="password" autocomplete="new-password"><div style="display:flex;gap:8px;margin-top:12px"><button class="btn" id="myPassSaveBtn" onclick="changeMyPassword()">সেভ করুন</button><button class="sbtn grey" id="myPassCancelBtn" onclick="toggleMyPass()">বাতিল</button></div></div></div>
@@ -2568,9 +2568,9 @@ function translateAdmin(){var root=document.getElementById('adminPanel');if(!roo
 function applyAdminChrome(){var en=adminLang()==='en';var set=function(id,v){var e=document.getElementById(id);if(e)e.textContent=v};
  set('adminTitle',en?'⚙️ Admin Panel — Rutab':'⚙️ Admin প্যানেল — Rutab');
  set('adminAppBtn',en?'📱 Admin App':'📱 Admin অ্যাপ');set('adminBackupBtn','💾 Backup');set('adminCloseBtn',en?'× Close':'× বন্ধ');
- set('adminGateTitle',en?'🔐 Admin Panel':'🔐 Admin প্যানেল');set('adminGateText',en?'Staff: enter Gmail/mobile + password. Owner: enter master PIN only.':'কর্মী হলে Gmail/মোবাইল + পাসওয়ার্ড দিন। ওনার হলে শুধু মাস্টার PIN দিন।');set('adminGateBtn',en?'Enter':'ঢুকুন');
- var gi=document.getElementById('adminIdInput');if(gi)gi.placeholder=en?'Gmail or mobile number (for staff)':'Gmail অথবা মোবাইল নম্বর (কর্মীদের জন্য)';
- var pi=document.getElementById('pinInput');if(pi)pi.placeholder=en?'Password / Owner PIN':'পাসওয়ার্ড / ওনার PIN';
+ set('adminGateTitle',en?'🔐 Admin Panel':'🔐 Admin প্যানেল');set('adminGateText',en?'Enter your email (rutabdryfruits@gmail.com) and password.':'ইমেইল (rutabdryfruits@gmail.com) ও আপনার পাসওয়ার্ড দিয়ে ঢুকুন।');set('adminGateBtn',en?'Enter':'ঢুকুন');
+ var gi=document.getElementById('adminIdInput');if(gi)gi.placeholder=en?'Email: rutabdryfruits@gmail.com':'ইমেইল: rutabdryfruits@gmail.com';
+ var pi=document.getElementById('pinInput');if(pi)pi.placeholder=en?'Password':'পাসওয়ার্ড';
  var pb=document.getElementById('adminPassBtn');if(pb){pb.textContent=en?'🔑 Change my password':'🔑 আমার পাসওয়ার্ড বদলান';pb.classList.toggle('hidden',!(typeof adminAuthed!=='undefined'&&adminAuthed&&typeof adminRole!=='undefined'&&adminRole&&adminRole!=='owner'))}
  set('myPassTitle',en?'🔑 Change my password':'🔑 আমার পাসওয়ার্ড বদলান');set('myPassCurL',en?'Current password':'বর্তমান পাসওয়ার্ড');set('myPassNewL',en?'New password (at least 4 characters)':'নতুন পাসওয়ার্ড (কমপক্ষে ৪ অক্ষর)');set('myPassConL',en?'Repeat new password':'নতুন পাসওয়ার্ড আবার দিন');set('myPassSaveBtn',en?'Save':'সেভ করুন');set('myPassCancelBtn',en?'Cancel':'বাতিল');
  var b=document.getElementById('adminLangBn'),e=document.getElementById('adminLangEn');if(b)b.classList.toggle('on',!en);if(e)e.classList.toggle('on',en);
@@ -2730,7 +2730,7 @@ async function checkPin(){
   if(!canTab(adminTab))adminTab=allowedTabs()[0];
   DB.adminLastSeen=Date.now();save();renderAdmin();toast(AL('Admin-এ স্বাগতম ⚙️ — ','Welcome to Admin ⚙️ — ')+roleLabel());
  }
- else $('#pinErr').textContent=contact?AL('Gmail/মোবাইল অথবা পাসওয়ার্ড ভুল — আবার চেষ্টা করুন।','Gmail/mobile or password is wrong — please try again.'):AL('ভুল পাসওয়ার্ড/PIN — কর্মী হলে Gmail/মোবাইলও দিন, ওনার হলে মাস্টার PIN দিন।','Wrong password/PIN — staff must also enter Gmail/mobile; Owner enters master PIN.');
+ else $('#pinErr').textContent=contact?AL('Gmail/মোবাইল অথবা পাসওয়ার্ড ভুল — আবার চেষ্টা করুন।','Gmail/mobile or password is wrong — please try again.'):AL('ইমেইল ও পাসওয়ার্ড দুটোই দিন — ইমেইল: rutabdryfruits@gmail.com','Enter both email and password — email: rutabdryfruits@gmail.com');
 }
 function renderAdminInner(){
  if(!canTab(adminTab))adminTab=allowedTabs()[0];
