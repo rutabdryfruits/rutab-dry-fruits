@@ -3360,7 +3360,7 @@ function cloudPullOrders(){
      not have. Later fetches merge only, so a future local-only order is kept. */
   var removed=0;
   try{
-   if(!localStorage.getItem('rutabDemoOrdersPurged20261219')){
+   if(true){ /* always: admin orders = database only */
     var keepNos={};rows.forEach(function(r){keepNos[r.order_no]=1});
     var before=DB.orders.length;
     DB.orders=DB.orders.filter(function(o){return keepNos[o.no]});
