@@ -3319,7 +3319,7 @@ function routeHash(){
 window.addEventListener('hashchange',routeHash);
 /* ===== CLOUD SYNC v1 — Rutab (Supabase site_data) ===== */
 var CLOUD_KEYS=['products','categories','hero','offer','coupons','testimonials','faqs','footerLinks','policies','sections','systems','settings','assistant','dealProductId'];
-var CLOUD_LOCAL_SETTINGS=['pin','lang','adminLang','notifOn'];
+var CLOUD_LOCAL_SETTINGS=['pin','lang','adminLang','notifOn','steadfastKey','steadfastSecret','geminiKey'];
 var _cloudPulling=false,_cloudBusy=false,_cloudDirty=false,_cloudTimer=null,_cloudBarState='',_cloudLoggedOnce=false;
 function cloudTok(){try{return window._sbToken||sessionStorage.getItem('sbToken')||''}catch(e){return window._sbToken||''}}
 function cloudH(tok){return {'apikey':SB_KEY,'Authorization':'Bearer '+(tok||SB_KEY),'Content-Type':'application/json'}}
