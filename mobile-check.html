@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Rutab মোবাইল পরীক্ষা</title>
+<style>
+body{font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;margin:0;padding:14px;background:#f4efe3;color:#1b2b23;line-height:1.5}
+h1{font-size:19px;margin:0 0 4px}p.s{margin:0 0 12px;color:#55645b;font-size:14px}
+.c{background:#fff;border:1px solid #e3dcc6;border-radius:12px;padding:12px;margin-bottom:12px}
+.c h2{font-size:15px;margin:0 0 8px}
+button{font:inherit;font-weight:700;border:0;border-radius:99px;padding:12px 18px;margin:4px 6px 4px 0;background:#14532d;color:#fff}
+button.g{background:#e8e2cf;color:#1b2b23}
+pre{white-space:pre-wrap;word-break:break-word;margin:0;font-size:13px;font-family:ui-monospace,Menlo,monospace}
+iframe{width:100%;height:360px;border:1px solid #ccc;border-radius:8px;background:#fff}
+</style></head><body>
+<h1>Rutab — মোবাইল পরীক্ষা</h1>
+<p class="s">এই পেজ আসল সাইটের কোনো ফাইল বদলায় না। বাটন চেপে ৮ সেকেন্ড অপেক্ষা করুন, তারপর পুরো ফলাফলের স্ক্রিনশট পাঠান।</p>
+<div class="c"><h2>১) আপনার ফোনের তথ্য</h2><pre id="env">লোড হচ্ছে…</pre></div>
+<div class="c"><h2>২) পরীক্ষা চালান</h2>
+<button id="run">▶ শপ পরীক্ষা শুরু</button><button class="g" id="copy">📋 রিপোর্ট কপি</button>
+<pre id="out" style="margin-top:8px"></pre></div>
+<div class="c"><h2>৩) পুরনো ক্যাশ পরিষ্কার (ডেটা মুছবে না)</h2>
+<p class="s" style="margin:0 0 6px">শুধু পুরনো সার্ভিস ওয়ার্কার ও ক্যাশ ফাইল মোছে। পণ্য, সেটিংস, কার্ট মোছে না।</p>
+<button class="g" id="clr">🧹 ক্যাশ ও সার্ভিস ওয়ার্কার পরিষ্কার</button><pre id="clrOut"></pre></div>
+<div class="c"><h2>শপ (পরীক্ষার ভেতরে চলছে)</h2><iframe id="fr" title="shop"></iframe></div>
+<script>
+var $=function(i){return document.getElementById(i)},log=[],errs=[];
+function add(t){log.push(t);$('out').textContent=log.join('\n')}
+function ok(b){return b?'✅':'❌'}
+function env(){
+ var l=[];l.push('ব্রাউজার: '+navigator.userAgent);
+ l.push('পর্দা: '+screen.width+'x'+screen.height+' | উইন্ডো: '+innerWidth+'x'+innerHeight+' | dpr '+devicePixelRatio);
+ l.push('IntersectionObserver: '+ok('IntersectionObserver' in window));
+ l.push('ServiceWorker: '+ok('serviceWorker' in navigator));
+ var ls='❌';try{localStorage.setItem('_t','1');localStorage.removeItem('_t');ls='✅'}catch(e){ls='❌ '+e.name}
+ l.push('localStorage: '+ls);
+ var ss='❌';try{sessionStorage.setItem('_t','1');sessionStorage.removeItem('_t');ss='✅'}catch(e){ss='❌ '+e.name}
+ l.push('sessionStorage: '+ss);
+ try{var d=localStorage.getItem('rutabFreshV11');l.push('সেভ করা ডেটা (rutabFreshV11): '+(d?Math.round(d.length/1024)+' KB':'নেই'))}catch(e){}
+ try{l.push('রিসেন্ট ক্লাউড-সময়: '+localStorage.getItem('rutabCloudTs'))}catch(e){}
+ l.push('স্ট্যান্ডঅ্যালোন অ্যাপ: '+ok(matchMedia('(display-mode: standalone)').matches||navigator.standalone));
+ l.push('ইন-অ্যাপ ব্রাউজার (Facebook/Messenger): '+ok(/FBAN|FBAV|Messenger|Instagram|Line\//i.test(navigator.userAgent)));
+ l.push('অনলাইন: '+ok(navigator.onLine));
+ $('env').textContent=l.join('\n');
+ if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(function(r){
+  var a=r.map(function(x){return x.scope+' ['+((x.active&&x.active.state)||'-')+']'});
+  $('env').textContent+='\nসার্ভিস ওয়ার্কার: '+(a.length?a.join(' ; '):'নেই');
+ }).catch(function(){});}
+ if(window.caches){caches.keys().then(function(k){$('env').textContent+='\nক্যাশ: '+(k.length?k.join(', '):'নেই')}).catch(function(){})}
+}
+window.addEventListener('message',function(e){if(e.data&&e.data.mc){errs.push(e.data.t)}});
+$('run').onclick=function(){
+ log=[];errs=[];$('out').textContent='পরীক্ষা চলছে… ৮ সেকেন্ড অপেক্ষা করুন';
+ fetch('index.html?cb='+Date.now(),{cache:'no-store'}).then(function(r){add('index.html লোড: '+ok(r.ok)+' ('+r.status+')');return r.text()}).then(function(h){
+  add('ফাইলের আকার: '+Math.round(h.length/1024)+' KB');
+  var hook='<script>(function(){function r(t){try{parent.postMessage({mc:1,t:t},"*")}catch(e){}}window.addEventListener("error",function(e){r("ERROR: "+e.message+" @"+String(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});window.addEventListener("unhandledrejection",function(e){r("PROMISE: "+((e.reason&&e.reason.message)||e.reason))})})();<\/script>';
+  var base='<base href="'+location.href.replace(/[^\/]*$/,'')+'">';
+  h=h.replace(/<head[^>]*>/i,function(m){return m+base+hook});
+  var fr=$('fr');fr.srcdoc=h;
+  setTimeout(function(){
+   try{
+    var w=fr.contentWindow,d=w.document;
+    var rv=d.querySelectorAll('.rv'),inn=d.querySelectorAll('.rv.in');
+    add('হেডার (Rutab লোগো): '+ok(!!d.querySelector('header.app')));
+    add('পণ্যের কার্ড: '+d.querySelectorAll('.card').length+' টি '+ok(d.querySelectorAll('.card').length>0));
+    add('রিভিল সেকশন দৃশ্যমান: '+inn.length+'/'+rv.length+' '+ok(rv.length===0||inn.length>0));
+    var ps=d.getElementById('productsSec');
+    if(ps){var cs=w.getComputedStyle(ps);add('পণ্য সেকশনের opacity: '+cs.opacity+' '+ok(cs.opacity==='1')+' | উচ্চতা '+Math.round(ps.getBoundingClientRect().height)+'px')}
+    add('রিভিল নিরাপত্তা-জাল চালু (rv-safe): '+(d.documentElement.classList.contains('rv-safe')?'হ্যাঁ ⚠️ (মানে রিভিল কোড চলেনি)':'না'));
+    add('IO চালু (__rvOK): '+ok(!!w.__rvOK));
+    add('বডির মোট উচ্চতা: '+d.body.scrollHeight+'px');
+    add('টেক্সট দৃশ্যমান পরিমাণ: '+(d.body.innerText||'').length+' অক্ষর');
+   }catch(e){add('⚠️ ভেতরে ঢুকে দেখা যায়নি: '+e.message)}
+   add('');add('জাভাস্ক্রিপ্ট এরর: '+(errs.length?'':'নেই ✅'));errs.forEach(function(x){add('  • '+x)});
+   add('সময়: '+new Date().toLocaleString('bn-BD'));
+  },8000);
+ }).catch(function(e){add('❌ লোড হয়নি: '+e.message)});
+};
+$('copy').onclick=function(){var t=$('env').textContent+'\n\n'+$('out').textContent;
+ if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){alert('কপি হয়েছে')}).catch(function(){alert('কপি হয়নি, স্ক্রিনশট নিন')});else alert('স্ক্রিনশট নিন')};
+$('clr').onclick=function(){
+ var jobs=[];
+ if('serviceWorker' in navigator)jobs.push(navigator.serviceWorker.getRegistrations().then(function(r){return Promise.all(r.map(function(x){return x.unregister()}))}));
+ if(window.caches)jobs.push(caches.keys().then(function(k){return Promise.all(k.map(function(x){return caches.delete(x)}))}));
+ Promise.all(jobs).then(function(){$('clrOut').textContent='✅ পরিষ্কার হয়েছে। এখন সাইটটি রিফ্রেশ করে খুলুন।';env()}).catch(function(e){$('clrOut').textContent='⚠️ '+e.message});
+};
+env();
+</script>
+</body></html>

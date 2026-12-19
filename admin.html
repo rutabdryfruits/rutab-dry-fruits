@@ -28,8 +28,9 @@ a{color:inherit}
 .wrap{max-width:1120px;margin:0 auto;padding:0 14px}
 .hidden{display:none!important}
 /* ===== Splash (restaurant style) ===== */
-#splash{position:fixed;inset:0;z-index:200;background:linear-gradient(160deg,var(--green),var(--green2));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .6s ease,visibility .6s}
+#splash{animation:splashSafe .6s ease 2.4s forwards;position:fixed;inset:0;z-index:200;background:linear-gradient(160deg,var(--green),var(--green2));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .6s ease,visibility .6s}
 #splash.gone{opacity:0;visibility:hidden}
+@keyframes splashSafe{to{opacity:0;visibility:hidden}}
 #splash .logo{font-size:52px;font-weight:700;color:#fff;letter-spacing:2px;animation:pop .7s ease both}
 #splash .logo span{color:var(--gold2)}
 #splash .tag{color:var(--soft);font-size:16px;animation:fadeUp .7s .15s ease both}
@@ -721,6 +722,7 @@ body.admin-open header.app,body.admin-open nav.bottom,body.admin-open .fab-wa,bo
 <style>/* hide long app banner */#appBanner,.app-banner,.appbanner,.appdl,#appSecWrap,#appSec,#adminInstallBtn{display:none!important}</style><script>setTimeout(function(){if(!window.__rvOK)document.documentElement.classList.add('rv-safe')},4000);</script>
 </head>
 <body>
+<div id="splash"><img src="https://jruuvxolxjukggaercje.supabase.co/storage/v1/object/public/product-images/logo.webp" alt="Rutab" style="width:110px;height:110px;border-radius:50%;animation:pop .7s ease both"><div class="logo">Rutab <span>DRY FRUITS</span></div><div class="tag">প্রিমিয়াম খেজুর ও ড্রাই ফ্রুটস</div><div class="bar"><i></i></div></div>
 
 
 <!-- Header -->
@@ -1402,10 +1404,7 @@ function stars(n){var s='';for(var i=1;i<=5;i++)s+=i<=Math.round(n||0)?'★':'�
 /* ---- splash ---- */
 function initSplash(){
  var sp=$('#splash');if(!sp)return;
- var seen=false;try{seen=!!localStorage.getItem('rutabSplashSeen')}catch(e){}
- if(seen){sp.classList.add('gone');return}
- try{localStorage.setItem('rutabSplashSeen','1')}catch(e){}
- setTimeout(function(){sp.classList.add('gone')},700);
+ setTimeout(function(){sp.classList.add('gone')},1000);
 }
 initSplash();
 var _spEl=$('#splash');if(_spEl)_spEl.addEventListener('click',function(){_spEl.classList.add('gone')});
