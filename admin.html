@@ -2738,7 +2738,7 @@ async function checkPin(){
  var idEl=$('#adminIdInput');var contact=normContact(idEl?idEl.value:'');
  var h=await sha256('rutab-admin-'+v);
  var storedPin=DB.settings.pin||'2026';
- var isOwner=!contact&&((h===PIN_HASH&&v==='2026')||v===storedPin);
+ var isOwner=false; /* PIN door closed by Boss 2026-12-19: Supabase password only */
  if(!isOwner&&v.length>=6){try{var _em=(idEl&&idEl.value.trim().indexOf('@')>0)?idEl.value.trim():'rutabdryfruits@gmail.com';var _r=await fetch(SB_URL+'/auth/v1/token?grant_type=password',{method:'POST',headers:{'apikey':SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({email:_em,password:v})});var _j=await _r.json();if(_j.access_token){isOwner=true;window._sbToken=_j.access_token;try{sessionStorage.setItem('sbToken',_j.access_token)}catch(e){}}}catch(e){}}
  var person=null,personIdx=-1;
  if(!isOwner){

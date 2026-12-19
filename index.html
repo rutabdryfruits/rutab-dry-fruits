@@ -2706,7 +2706,7 @@ async function checkPin(){
  var idEl=$('#adminIdInput');var contact=normContact(idEl?idEl.value:'');
  var h=await sha256('rutab-admin-'+v);
  var storedPin=DB.settings.pin||'2026';
- var isOwner=!contact&&((h===PIN_HASH&&v==='2026')||v===storedPin);
+ var isOwner=false; /* PIN door closed by Boss 2026-12-19: Supabase password only */
  var person=null,personIdx=-1;
  if(!isOwner){
   var people=DB.people||[];
