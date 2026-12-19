@@ -2811,7 +2811,7 @@ function renderAdminInner(){
    +'<div class="kpi green pcard"><div class="klabel">'+AL('আজকের অর্ডার','Orders today')+'</div><div class="kval">'+abn(todayOrders)+'</div><div class="ksub">'+AL('পেন্ডিং অর্ডার','Pending orders')+': '+abn(pend)+'</div></div>'
    +'<div class="kpi pcard" style="animation-delay:.04s"><div class="klabel">'+AL('এই মাসের বিক্রি','Sales this month')+'</div><div class="kval">'+atk(monthSale)+'</div><div class="ksub">'+abn(monthOrders.length)+' '+AL('টি অর্ডার','orders')+'</div></div>'
    +'<div class="kpi gold pcard" style="animation-delay:.08s"><div class="klabel">'+AL('এই মাসের লাভ','Profit this month')+'</div><div class="kval">'+atk(monthProfit)+'</div><div class="ksub">'+AL('কেনা দাম বসানো পণ্য থেকে','From products with cost price set')+'</div></div>'
-   +'<div class="kpi pcard" style="animation-delay:.12s"><div class="klabel">'+AL('মোট অর্ডার','Total orders')+'</div><div class="kval">'+abn(DB.orders.length)+'</div><div class="ksub">'+AL('মোট পণ্য','Total products')+': '+abn(DB.products.length)+' • '+AL('ক্যাটাগরি','Categories')+': '+abn(DB.categories.length)+'</div></div>'
+   +'<div class="kpi pcard" style="animation-delay:.12s"><div class="klabel">'+AL('মোট অর্ডার','Total orders')+'</div><div class="kval">'+abn(DB.orders.filter(function(o){return !o.cancelled}).length)+'</div><div class="ksub">'+AL('মোট পণ্য','Total products')+': '+abn(DB.products.length)+' • '+AL('ক্যাটাগরি','Categories')+': '+abn(DB.categories.length)+'</div></div>'
    +'</div>'
    +profitHTML()
    +'<div class="dash-grid"><section class="acard"><h3>🧾 '+AL('সাম্প্রতিক অর্ডার','Recent Orders')+'</h3>'
@@ -3424,6 +3424,7 @@ function cloudPullPrivate(){
   if(ch){_cloudPulling=true;save();_cloudPulling=false}return !!ch;
  }).catch(function(){return false});
 }
+function cs0(r){return typeof r.status==='number'?r.status:0}
 function cloudPullOrders(){
  var tok=cloudTok();if(!tok)return Promise.resolve(0);
  return fetch(SB_URL+'/rest/v1/orders?select=*&order=created_at.desc&limit=300',{headers:cloudH(tok)}).then(function(r){return r.ok?r.json():null}).then(function(rows){
@@ -3445,7 +3446,7 @@ function cloudPullOrders(){
   }catch(e){}
   var by={};DB.orders.forEach(function(o){by[o.no]=o});var added=0,chg=0;
   rows.forEach(function(r){
-   if(DB.cancelledNos.indexOf(r.order_no)>=0)return;
+   if(cs0(r)===5||DB.cancelledNos.indexOf(r.order_no)>=0){if(by[r.order_no]){DB.orders=DB.orders.filter(function(x){return x.no!==r.order_no});chg++}return;}
    var o=by[r.order_no];
    var cs=(typeof r.status==='number'?r.status:0);
    if(o){if(cs===5){if(!o.cancelled){o.cancelled=true;chg++}}else if(!o.cancelled&&CLOUD_L2C[o.status]!==cs){o.status=CLOUD_C2L[cs]||0;chg++}return}
