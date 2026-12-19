@@ -719,7 +719,7 @@ body.admin-open header.app,body.admin-open nav.bottom,body.admin-open .fab-wa,bo
 </style>
 <style>/* hide long app banner */#appBanner,.app-banner,.appban,.appbanner,.appdl,#appSecWrap,#appSec,#adminInstallBtn{display:none!important}</style></head>
 <body>
-<div class="tag" data-bn="প্রিমিয়াম খেজুর ও ড্রাই ফ্রুটস" data-en="Premium Dates & Dry Fruits">প্রিমিয়াম খেজুর ও ড্রাই ফ্রুটস</div><div class="bar"><i></i></div></div>
+
 
 <!-- Header -->
 <header class="app">
@@ -1406,7 +1406,7 @@ function initSplash(){
  setTimeout(function(){sp.classList.add('gone')},700);
 }
 initSplash();
-$('#splash').addEventListener('click',function(){$('#splash').classList.add('gone')});
+var _spEl=$('#splash');if(_spEl)_spEl.addEventListener('click',function(){_spEl.classList.add('gone')});
 /* ---- nav helpers ---- */
 function scrollToId(id){var el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth'})}
 function goHome(){window.scrollTo({top:0,behavior:'smooth'})}
