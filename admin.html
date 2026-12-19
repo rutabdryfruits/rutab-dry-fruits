@@ -3186,7 +3186,20 @@ function setOrderStatus(i,st){if(!canPerm('orders')){toast('অর্ডার �
 function acceptOrder(i){if(!canPerm('orders')){toast('অর্ডার বদলানোর ক্ষমতা আপনার নেই');return}var o=DB.orders[i];if(!o||o.status!==0)return;o.status=1;if(!o.times)o.times=[];o.times[1]=Date.now();save();cloudPushStatus(o);renderAdmin();pushNotif(tx('myOrders'),o.no+' — '+STEPS[1][0]);toast('অর্ডার একসেপ্ট হয়েছে ✅')}
 function copyOrder(i){
  var o=DB.orders[i];
- var txt='অর্ডার '+o.no+'\n'+o.name+' • '+o.mobile+'\n'+o.district+', '+o.address+'\n'+o.items.map(function(it){return it.name+' × '+it.qty+' = '+tk(num0(it.price)*qty0(it.qty))}).join('\n')+'\nমোট: '+tk(o.total)+' (COD)';
+ var txt='🌴 *Rutab Dry Fruits — নতুন অর্ডার*
+━━━━━━━━━━━━━━
+🧾 অর্ডার নম্বর: '+o.no+'
+👤 নাম: '+o.name+'
+📞 মোবাইল: '+o.mobile+'
+📍 জেলা/থানা: '+(o.district||'')+(o.area?' / '+o.area:'')+'
+🏠 ঠিকানা: '+(o.address||'')+'
+━━━━━━━━━━━━━━
+🛒 *পণ্য:*
+'+o.items.map(function(it){return '• '+it.name+' × '+it.qty+' = '+tk(num0(it.price)*qty0(it.qty))}).join('
+')+'
+━━━━━━━━━━━━━━
+🚚 ডেলিভারি চার্জ: '+tk(o.delivery||0)+'
+💰 *সর্বমোট: '+tk(o.total)+' (ক্যাশ অন ডেলিভারি)*';
  try{navigator.clipboard.writeText(txt);toast('অর্ডারের বিবরণ কপি হয়েছে')}catch(e){prompt('কপি করুন:',txt)}
 }
 function printInvoice(i){
