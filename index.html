@@ -2748,7 +2748,7 @@ function renderAdminInner(){
    var lowStock=DB.products.filter(function(p){return p.stock!=null&&p.stock<=5}).sort(function(a,b){return a.stock-b.stock}).slice(0,5);
    var soldMap={};DB.orders.forEach(function(o){if(o.cancelled)return;(o.items||[]).forEach(function(it){soldMap[it.id]=(soldMap[it.id]||0)+(it.qty||0)})});
    var topProducts=DB.products.map(function(p){return {p:p,qty:Math.max(soldMap[p.id]||0,p.sold||0)}}).filter(function(x){return x.qty>0}).sort(function(a,b){return b.qty-a.qty}).slice(0,5);
-   c.innerHTML='<div class="dash-head"><div><h2>'+AL('ড্যাশবোর্ড','Dashboard')+'</h2><p>'+AL('আজকের অর্ডার, বিক্রি ও লাভ এক নজরে','Today’s orders, sales and profit at a glance')+'</p></div><span class="dash-user">'+AL('লগইন','Logged in')+': '+esc(roleLabel())+'</span></div>'
+   c.innerHTML='<div id="sbDashStats" style="margin-bottom:12px">ডাটাবেসের হিসাব লোড হচ্ছে…</div><div class="dash-head"><div><h2>'+AL('ড্যাশবোর্ড','Dashboard')+'</h2><p>'+AL('আজকের অর্ডার, বিক্রি ও লাভ এক নজরে','Today’s orders, sales and profit at a glance')+'</p></div><span class="dash-user">'+AL('লগইন','Logged in')+': '+esc(roleLabel())+'</span></div>'
    +'<div class="kpi-grid">'
    +'<div class="kpi green pcard"><div class="klabel">'+AL('আজকের অর্ডার','Orders today')+'</div><div class="kval">'+abn(todayOrders)+'</div><div class="ksub">'+AL('পেন্ডিং অর্ডার','Pending orders')+': '+abn(pend)+'</div></div>'
    +'<div class="kpi pcard" style="animation-delay:.04s"><div class="klabel">'+AL('এই মাসের বিক্রি','Sales this month')+'</div><div class="kval">'+atk(monthSale)+'</div><div class="ksub">'+abn(monthOrders.length)+' '+AL('টি অর্ডার','orders')+'</div></div>'
