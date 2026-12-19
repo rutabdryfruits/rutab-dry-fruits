@@ -3186,7 +3186,25 @@ function setOrderStatus(i,st){if(!canPerm('orders')){toast('অর্ডার �
 function acceptOrder(i){if(!canPerm('orders')){toast('অর্ডার বদলানোর ক্ষমতা আপনার নেই');return}var o=DB.orders[i];if(!o||o.status!==0)return;o.status=1;if(!o.times)o.times=[];o.times[1]=Date.now();save();cloudPushStatus(o);renderAdmin();pushNotif(tx('myOrders'),o.no+' — '+STEPS[1][0]);toast('অর্ডার একসেপ্ট হয়েছে ✅')}
 function copyOrder(i){
  var o=DB.orders[i];
- var txt='🌴 *Rutab Dry Fruits — নতুন অর্ডার*\n━━━━━━━━━━━━━━\n🧾 অর্ডার নম্বর: '+o.no+'\n👤 নাম: '+o.name+'\n📞 মোবাইল: '+o.mobile+'\n📍 জেলা/থানা: '+(o.district||'')+(o.area?' / '+o.area:'')+'\n🏠 ঠিকানা: '+(o.address||'')+'\n━━━━━━━━━━━━━━\n🛒 *পণ্য:*\n'+o.items.map(function(it){return '• '+it.name+' × '+it.qty+' = '+tk(num0(it.price)*qty0(it.qty))}).join('\n')+'\n━━━━━━━━━━━━━━\n🚚 ডেলিভারি চার্জ: '+tk(o.delivery||0)+'\n💰 *সর্বমোট: '+tk(o.total)+' (ক্যাশ অন ডেলিভারি)*';
+ var addr=o.address||'',div='',alt='',note='',post='';
+ var m;
+ if(m=addr.match(/বিভাগ:\s*([^|,]+)/))div=m[1].trim();
+ if(m=addr.match(/বিকল্প মোবাইল:\s*([^|]+)/))alt=m[1].trim();
+ if(m=addr.match(/নির্দেশনা:\s*([^|]+)/))note=m[1].trim();
+ if(m=addr.match(/পোস্ট কোড:\s*([^|,]+)/))post=m[1].trim();
+ var clean=addr.replace(/\s*\|\s*বিভাগ:[^|]*/,'').replace(/\s*\|\s*বিকল্প মোবাইল:[^|]*/,'').replace(/\s*\|\s*নির্দেশনা:[^|]*/,'').replace(/,\s*পোস্ট কোড:[^|,]*/,'').trim();
+ var L=['🌴 *Rutab Dry Fruits — নতুন অর্ডার*','━━━━━━━━━━━━━━','🧾 অর্ডার নম্বর: '+o.no,'👤 নাম: '+o.name,'📞 মোবাইল: '+o.mobile];
+ if(alt)L.push('📞 বিকল্প মোবাইল: '+alt);
+ if(div)L.push('🗺️ বিভাগ: '+div);
+ L.push('📍 জেলা: '+(o.district||''));
+ if(o.area)L.push('📍 থানা/উপজেলা: '+o.area);
+ L.push('🏠 ঠিকানা: '+clean);
+ if(post)L.push('✉️ পোস্ট কোড: '+post);
+ if(note)L.push('📝 ডেলিভারি নির্দেশনা: '+note);
+ L.push('━━━━━━━━━━━━━━','🛒 *পণ্য:*');
+ o.items.forEach(function(it){L.push('• '+it.name+' × '+it.qty+' = '+tk(num0(it.price)*qty0(it.qty)))});
+ L.push('━━━━━━━━━━━━━━','🚚 ডেলিভারি চার্জ: '+tk(o.delivery||0),'💰 *সর্বমোট: '+tk(o.total)+' (ক্যাশ অন ডেলিভারি)*');
+ var txt=L.join('\n');
  try{navigator.clipboard.writeText(txt);toast('অর্ডারের বিবরণ কপি হয়েছে')}catch(e){prompt('কপি করুন:',txt)}
 }
 function printInvoice(i){
