@@ -1,5 +1,5 @@
-var CACHE='rutab-admin-v2';
-var ASSETS=['admin.html','admin-manifest.json','admin-icon-192.png','admin-icon-512.png'];
+var CACHE='rutab-admin-v3';
+var ASSETS=['admin-manifest.json','admin-icon-192.png','admin-icon-512.png'];
 self.addEventListener('install',function(e){self.skipWaiting();e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(ASSETS)}))});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k.indexOf('rutab-admin-')===0&&k!==CACHE}).map(function(k){return caches.delete(k)}))}).then(function(){return self.clients.claim()}))});
 self.addEventListener('fetch',function(e){var u=new URL(e.request.url);if(e.request.method!=='GET')return;if(e.request.mode==='navigate'||u.pathname.endsWith('.html')){e.respondWith(fetch(e.request).then(function(r){var c=r.clone();caches.open(CACHE).then(function(cc){cc.put(e.request,c)});return r}).catch(function(){return caches.match(e.request)}));return}if(ASSETS.some(function(a){return u.pathname.endsWith(a)})){e.respondWith(caches.match(e.request).then(function(r){return r||fetch(e.request)}))}});
