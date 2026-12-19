@@ -1907,6 +1907,10 @@ function showOrderSuccess(o){
  $('#trackResult').innerHTML='<div class="acard" style="text-align:center;border:2px solid var(--gold)"><div style="font-size:40px">✅</div><h3 style="margin:6px 0">'+tx('orderSuccess')+'</h3><div style="color:var(--muted);font-size:13px">'+tx('yourOrderNo')+'</div><div style="font-size:30px;font-weight:800;color:var(--green2);letter-spacing:1px">'+esc(o.no)+'</div><div style="font-size:16px;margin-top:6px">'+tx('total')+(o.deliveryPending?(DB.settings.lang==='en'?' (without delivery)':' (ডেলিভারি ছাড়া)'):'')+': <b>'+tk(num0(o.total))+'</b> • '+tx('cod')+'</div>'+(o.deliveryPending?'<p style="font-weight:700;margin-top:6px">'+deliveryPendingText()+'</p>':'')+'<p style="font-weight:700;color:var(--accent2);margin-top:8px">'+tx('trustLine')+'</p><p style="color:var(--muted);font-size:13px;margin-top:4px">'+tx('eta')+'</p></div>'+trackHTML(o);
  renderMyOrders();
 }
+/* Supabase: orders go to central database */
+var SB_URL='https://jruuvxolxjukggaercje.supabase.co';
+var SB_KEY='sb_publishable_EZJJo6DCeBMHCkvcH3njaA_fG6wCM8-';
+function sbInsertOrder(o){try{fetch(SB_URL+'/rest/v1/orders',{method:'POST',headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify({order_no:o.no,items:o.items,subtotal:o.subtotal,discount:(o.discount||0)+(o.bulkDisc||0),delivery:o.delivery,total:o.total,customer_name:o.name,mobile:o.mobile,district:o.district,area:o.area,address:o.address,status:o.status||0})}).catch(function(){})}catch(e){}}
 function placeOrder(via){
  if(!DB.cart.length){toast('কার্ট খালি');return}
  var name=$('#coName').value.trim(),mob=$('#coMobile').value.trim(),dist=$('#coDistrict').value.trim(),area=$('#coArea').value.trim(),addr=$('#coAddr').value.trim();
@@ -1916,7 +1920,7 @@ function placeOrder(via){
  var no='RTB-'+String(Math.floor(100000+Math.random()*900000));
  if(appOfferActive()){DB.appState.ordersUsed=(DB.appState.ordersUsed||0)+1;}
  var order={no:no,items:DB.cart.map(function(c){var p=prod(c.id);return{id:c.id,name:p?p.name:'',price:p?num0(p.price):0,qty:qty0(c.qty),cost:p&&p.cost!=null?num0(p.cost):null}}),subtotal:sub,discount:dc.coupon,appDisc:dc.app,bulkDisc:dc.bulk,appOffer:appOfferActive()?appOfferCfg().type:null,delivery:del,deliveryPending:!!dInfo.pending,deliveryFreeRule:dInfo.rule||null,total:total,name:name,mobile:mob,email:(DB.customer&&DB.customer.email)||'',district:dist,area:area,address:addr,status:DB.settings.autoAccept?1:0,created:Date.now(),times:[Date.now()]};
- saveCustomerFromOrder(order);
+ saveCustomerFromOrder(order);sbInsertOrder(order);
  var src=DB.settings.orderSource||'both';
  var wantWa=true;
  if(src!=='whatsapp'){
